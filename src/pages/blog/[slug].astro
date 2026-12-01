@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Clock, ListOr
 import BlogArt from "../../components/BlogArt.astro";
 import BlogCard from "../../components/BlogCard.astro";
 import WaButton from "../../components/WaButton.astro";
-import { blogCategories, sortBlogNewest } from "../../data/blog";
+import { blogCategories, postTime, sortBlogNewest } from "../../data/blog";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
@@ -47,6 +47,7 @@ const tldrPoints = tldr
   .filter(Boolean);
 const shareText = `${title} — via AsuransiSerpong`;
 const shareUrl = `/blog/${post.id}`;
+const dateIso = new Date(postTime(post)).toISOString().slice(0, 10);
 ---
 
 <BaseLayout
@@ -86,7 +87,7 @@ const shareUrl = `/blog/${post.id}`;
               <div>
                 <p class="type-body-sm font-extrabold">Aditya <span class="font-medium text-muted">· AsuransiSerpong</span></p>
                 <p class="type-fine mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-muted">
-                  <time datetime={new Date(date).toISOString().slice(0, 10)}>{date}</time>
+                  <time datetime={dateIso}>{date}</time>
                   <span aria-hidden="true">·</span>
                   <span class="inline-flex items-center gap-1"><Clock class="size-3.5" aria-hidden="true" /> {readTime} baca</span>
                 </p>

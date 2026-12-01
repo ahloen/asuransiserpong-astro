@@ -9,6 +9,7 @@ import perjalananKeluarga from "../assets/blog/asuransi-perjalanan-keluarga.webp
 import kreditMobilLunas from "../assets/blog/kredit-mobil-lunas-asuransi-mobil.webp";
 import mobilBanjir from "../assets/blog/asuransi-mobil-banjir-serpong.webp";
 import tloAdalah from "../assets/blog/asuransi-tlo-adalah.webp";
+import liburanAkhirTahun from "../assets/blog/liburan-akhir-tahun.webp";
 
 interface Props {
   category: BlogCategory;
@@ -36,6 +37,7 @@ const photoByPost: Record<string, ImageMetadata> = {
   "kredit-mobil-lunas-asuransi-mobil-mandiri": kreditMobilLunas,
   "asuransi-mobil-banjir-bsd-gading-serpong": mobilBanjir,
   "asuransi-tlo-adalah": tloAdalah,
+  "liburan-akhir-tahun": liburanAkhirTahun,
 };
 const photoAltByPost: Record<string, string> = {
   "panduan-asuransi-rumah-tinggal-bsd-alam-sutera": "Rumah tinggal sebagai ilustrasi perlindungan asuransi bangunan dan isi rumah di Serpong",
@@ -44,6 +46,7 @@ const photoAltByPost: Record<string, string> = {
   "kredit-mobil-lunas-asuransi-mobil-mandiri": "Mobil untuk ilustrasi mengurus asuransi setelah kredit lunas",
   "asuransi-mobil-banjir-bsd-gading-serpong": "Mobil di jalan tergenang sebagai ilustrasi risiko banjir pada asuransi mobil",
   "asuransi-tlo-adalah": "Mobil untuk ilustrasi pengertian asuransi TLO Total Loss Only",
+  "liburan-akhir-tahun": "Koper dan pesawat sebagai ilustrasi asuransi perjalanan liburan akhir tahun",
   "klaim-asuransi-mobil-ditolak-atau-dipotong": "Ilustrasi penolakan atau pemotongan klaim asuransi mobil",
 };
 const photo = photoByPost[postId];
