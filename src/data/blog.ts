@@ -34,6 +34,17 @@ export function sortBlogNewest(
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 
+/**
+ * Penjadwalan blog: true kalau artikel boleh live saat build berjalan.
+ * - `draft: true` tidak pernah tayang.
+ * - `date` masa depan disembunyikan sampai tanggalnya lewat.
+ * Di lokal (`astro dev`) semua tetap kelihatan via bypass di halaman.
+ */
+export function isPublished(post: Pick<CollectionEntry<"blog">, "data">): boolean {
+  if ((post.data as { draft?: boolean }).draft === true) return false;
+  return postTime(post) <= Date.now();
+}
+
 export const blogCategories = BLOG_CATEGORIES.map((id) => ({
   id,
   label: labels[id],

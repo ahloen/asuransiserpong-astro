@@ -68,7 +68,7 @@ content:
         label: Tanggal Terbit
         type: string
         required: true
-        description: "Format: 20 Nov 2026 (tgl spasi bulan Indonesia/SIngkat spasi tahun)"
+        description: "Format: 20 Nov 2026 (tgl spasi bulan Indonesia/SIngkat spasi tahun). Isi tanggal masa depan untuk terjadwal terbit Senin/Kamis otomatis."
       - name: dateModified
         label: Tanggal Update
         type: string
@@ -94,6 +94,11 @@ content:
         label: Featured
         type: boolean
         required: false
+      - name: draft
+        label: Draft (jangan terbitkan)
+        type: boolean
+        required: false
+        description: "Aktifkan untuk menyembunyikan artikel walau tanggal sudah lewat. Untuk terjadwal, biarkan mati dan isi Tanggal Terbit masa depan."
       - name: cover
         label: Gambar Cover
         type: image

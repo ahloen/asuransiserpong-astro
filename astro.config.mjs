@@ -30,14 +30,20 @@ function loadBlogLastmod() {
   const map = {};
   try {
     const dir = join(rootDir, 'src/content/blog');
+    const now = Date.now();
     for (const file of readdirSync(dir)) {
       if (!file.endsWith('.md')) continue;
       const text = readFileSync(join(dir, file), 'utf8');
       const front = text.match(/^---\s*\n([\s\S]*?)\n---/);
       if (!front) continue;
       const get = (key) => front[1].match(new RegExp(`^${key}:\\s*"?([^"\\n]+)"?\\s*$`, 'm'))?.[1]?.trim();
+      // Penjadwalan: lewati draft dan artikel masa depan supaya sitemap
+      // tidak mereferensikan URL yang belum di-generate (404).
+      if (/^draft:\s*true\s*$/m.test(front[1])) continue;
       const iso = parseIdDate(get('dateModified')) ?? parseIdDate(get('date'));
-      if (iso) map[file.replace(/\.md$/, '')] = iso;
+      if (!iso) continue;
+      if (new Date(iso + 'T00:00:00Z').getTime() > now) continue;
+      map[file.replace(/\.md$/, '')] = iso;
     }
   } catch {
     // Kalau folder blog belum ada saat config dimuat, biarkan sitemap tanpa lastmod blog.

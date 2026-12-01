@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { ArrowRight, BookOpen, Building2, CarFront, ChevronRight, House, LayoutGrid, Plane, Search, ShieldCheck } from "lucide-astro";
-import { blogCategories, sortBlogNewest, type BlogCategory } from "../data/blog";
+import { blogCategories, isPublished, sortBlogNewest, type BlogCategory } from "../data/blog";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogCard from "./BlogCard.astro";
 import WaButton from "./WaButton.astro";
@@ -12,7 +12,12 @@ interface Props {
 
 const { category } = Astro.props;
 const active = blogCategories.find(({ id }) => id === category);
-const posts = await getCollection("blog", ({ data }) => !category || data.category === category);
+// Penjadwalan: di production hanya yang sudah lewat tanggalnya yang tampil.
+// Di lokal (dev) semua tetap kelihatan supaya bisa pratinjau antrean.
+const posts = await getCollection("blog", (entry) =>
+  (!category || entry.data.category === category) &&
+  (import.meta.env.DEV || isPublished(entry)),
+);
 posts.sort(sortBlogNewest);
 // Halaman utama: 1 kartu featured ("Pilihan editor") + sisanya terbaru.
 // Halaman kategori: semuanya terbaru, tanpa featured.
