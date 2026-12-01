@@ -1,0 +1,42 @@
+name: Scheduled Rebuild
+
+# Rebuild + deploy terjadwal Senin & Kamis 07:00 WIB untuk menerbitkan
+# artikel yang `date`-nya sudah lewat. Project ini Cloudflare Worker
+# (static assets via wrangler.jsonc), jadi rebuild dijalankan di CI
+# lalu di-deploy langsung dengan wrangler — bukan via Pages Build Hook.
+on:
+  schedule:
+    # 00:00 UTC = 07:00 WIB, hanya Senin (1) dan Kamis (4)
+    - cron: '0 0 * * 1,4'
+  workflow_dispatch: # tombol manual di tab Actions GitHub
+
+# Hindari deploy ganda kalau cron dan push manual berbarengan.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy ke Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
