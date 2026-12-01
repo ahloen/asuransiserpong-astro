@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { blogCategories, sortBlogNewest } from "../data/blog";
+import { blogCategories, isPublished, sortBlogNewest } from "../data/blog";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-astro";
 import BlogArt from "./BlogArt.astro";
 
@@ -20,7 +20,7 @@ const {
   leadId,
 } = Astro.props as Props;
 
-let posts = await getCollection("blog");
+let posts = await getCollection("blog", (entry) => isPublished(entry));
 posts.sort(sortBlogNewest);
 
 if (leadId) {
@@ -98,7 +98,14 @@ if (limit && limit > 0) {
               class="group block rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-wa-deep focus-visible:ring-offset-4"
             >
               <div class="relative h-44 overflow-hidden rounded-3xl">
-                <BlogArt category={post.data.category} postId={post.id} sizes="336px" />
+                <BlogArt
+                  category={post.data.category}
+                  postId={post.id}
+                  sizes="336px"
+                  cover={post.data.cover}
+                  alt={post.data.coverAlt}
+                  position={post.data.imagePosition ?? "center"}
+                />
                 <span class="type-fine absolute top-4 left-4 z-10 rounded-full bg-white/85 px-3 py-1.5 font-bold text-ink shadow-sm">
                   {post.data.topic ?? blogCategories.find(({ id }) => id === post.data.category)?.label}
                 </span>

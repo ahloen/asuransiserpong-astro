@@ -38,7 +38,8 @@ export function sortBlogNewest(
  * Penjadwalan blog: true kalau artikel boleh live saat build berjalan.
  * - `draft: true` tidak pernah tayang.
  * - `date` masa depan disembunyikan sampai tanggalnya lewat.
- * Di lokal (`astro dev`) semua tetap kelihatan via bypass di halaman.
+ * Berlaku di dev maupun production supaya pratinjau lokal sama dengan hasil build.
+ * (Halaman detail slug tetap bisa dibuka via URL langsung di dev untuk pratinjau.)
  */
 export function isPublished(post: Pick<CollectionEntry<"blog">, "data">): boolean {
   if ((post.data as { draft?: boolean }).draft === true) return false;
