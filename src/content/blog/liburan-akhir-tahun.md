@@ -1,24 +1,42 @@
 ---
-title: "Asuransi Perjalanan Domestik & Internasional untuk Liburan Akhir Tahun"
-excerpt: "Jadwal penerbangan padat, risiko delay, pembatalan, hingga berobat di tengah liburan Nataru. Cek beda proteksi domestik dan internasional sebelum berangkat."
-tldr: "Liburan Natal dan Tahun Baru membawa risiko lebih tinggi pada keterlambatan pesawat, bagasi, pembatalan, dan biaya medis darurat. Asuransi perjalanan domestik berfokus pada gangguan perjalanan, kecelakaan, dan biaya medis saat jauh dari rumah, sementara polis internasional menitikberatkan pada limit medis besar, evakuasi, dan repatriasi. Beli polis sejak jadwal pasti, cek syarat minimal jam delay serta pengecualiannya, dan simpan nomor bantuan darurat sebelum berangkat."
-metaTitle: "Asuransi Perjalanan Domestik & Internasional Akhir Tahun"
-metaDescription: "Siap liburan Nataru? Pahami beda asuransi perjalanan domestik & internasional, syarat klaim delay pesawat, pembatalan, dan biaya medis darurat di sini."
-category: "travel"
-topic: "Liburan Akhir Tahun"
-date: "01 Des 2026"
-readTime: "5 menit"
+title: Asuransi Perjalanan Domestik & Internasional untuk Liburan Akhir Tahun
+excerpt: >-
+  Jadwal penerbangan padat, risiko delay, pembatalan, hingga berobat di tengah
+  liburan Nataru. Cek beda proteksi domestik dan internasional sebelum
+  berangkat.
+tldr: >-
+  Liburan Natal dan Tahun Baru membawa risiko lebih tinggi pada keterlambatan
+  pesawat, bagasi, pembatalan, dan biaya medis darurat. Asuransi perjalanan
+  domestik berfokus pada gangguan perjalanan, kecelakaan, dan biaya medis saat
+  jauh dari rumah, sementara polis internasional menitikberatkan pada limit
+  medis besar, evakuasi, dan repatriasi. Beli polis sejak jadwal pasti, cek
+  syarat minimal jam delay serta pengecualiannya, dan simpan nomor bantuan
+  darurat sebelum berangkat.
+metaTitle: Asuransi Perjalanan Domestik & Internasional Akhir Tahun
+metaDescription: >-
+  Siap liburan Nataru? Pahami beda asuransi perjalanan domestik & internasional,
+  syarat klaim delay pesawat, pembatalan, dan biaya medis darurat di sini.
+category: travel
+topic: Liburan Akhir Tahun
+date: 01 Des 2026
+readTime: 5 menit
 bullets:
-  - "Bandingkan fokus manfaat perjalanan domestik dan internasional sesuai rute liburan."
-  - "Cek syarat minimal jam delay pesawat, alasan pembatalan yang dijamin, serta limit medis."
-  - "Beli polis sebelum kejadian muncul dan simpan nomor bantuan darurat agar bisa diakses tanpa internet."
+  - >-
+    Bandingkan fokus manfaat perjalanan domestik dan internasional sesuai rute
+    liburan.
+  - >-
+    Cek syarat minimal jam delay pesawat, alasan pembatalan yang dijamin, serta
+    limit medis.
+  - >-
+    Beli polis sebelum kejadian muncul dan simpan nomor bantuan darurat agar
+    bisa diakses tanpa internet.
+featured: false
 ---
-
 Tiket pesawat sudah dibeli jauh hari, hotel untuk malam Tahun Baru sudah lunas, dan koper tinggal ditutup. Tapi di periode puncak liburan Natal dan Tahun Baru (Nataru), jadwal padat dan cuaca akhir tahun sering membuat rencana bergeser tanpa peringatan.
 
-Pesawat mundur berjam-jam, koper tidak ikut mendarat di bandara tujuan, atau salah satu anggota keluarga mendadak demam tinggi di tengah perjalanan. Masalahnya, biaya tambahan saat *peak season* biasanya jauh lebih mahal dari hari biasa—mulai dari tiket pengganti, kamar hotel tambahan, sampai biaya rumah sakit.
+Pesawat mundur berjam-jam, koper tidak ikut mendarat di bandara tujuan, atau salah satu anggota keluarga mendadak demam tinggi di tengah perjalanan. Masalahnya, biaya tambahan saat *peak season* biasanya jauh lebih mahal dari hari biasa. Mulai dari tiket pengganti, kamar hotel tambahan, sampai biaya rumah sakit.
 
-Kalau Anda sedang menyiapkan perjalanan dari BSD City, Gading Serpong, atau Alam Sutera—baik ke dalam negeri maupun ke luar negeri—pahami dulu perbedaan cakupannya sebelum memilih polis.
+Kalau Anda sedang menyiapkan perjalanan dari BSD City, Gading Serpong, atau Alam Sutera, baik ke dalam negeri maupun ke luar negeri, pahami dulu perbedaan cakupannya sebelum memilih polis.
 
 [Cek pilihan asuransi perjalanan akhir tahun dengan Aditya](https://wa.me/628170826886?text=Halo%20Aditya%2C%20saya%20habis%20baca%20artikel%20asuransi%20perjalanan%20liburan%20akhir%20tahun.%20Boleh%20bantu%20cek%20opsi%20untuk%20rute%20liburan%20kami%3F)
 
@@ -29,7 +47,7 @@ Banyak orang mengira asuransi perjalanan hanya diperlukan saat terbang ke luar n
 Perbedaan utamanya ada pada fokus risiko dan besaran limit:
 
 | Aspek | Perjalanan Domestik | Perjalanan Internasional |
-| :--- | :--- | :--- |
+| :-------------------- | :-------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
 | Fokus utama | Gangguan perjalanan, kecelakaan diri, dan biaya medis darurat di luar kota | Biaya medis darurat berlimit besar, evakuasi medis, repatriasi, dan gangguan perjalanan |
 | Risiko biaya berobat | Umumnya lebih terukur, bisa melengkapi perlindungan yang sudah ada | Sangat tinggi, terutama di negara seperti Jepang, Korea, Eropa, Australia, atau AS |
 | Kebutuhan dokumen | KTP dan detail perjalanan | Paspor, detail rute, dan kadang syarat khusus visa (misalnya Schengen) |
@@ -45,9 +63,9 @@ Saat membandingkan penawaran untuk liburan akhir tahun, jangan hanya melihat har
 
 Di musim liburan, *delay* dan antrean bandara adalah hal yang paling sering dikeluhkan. Namun, polis tidak langsung membayar begitu pesawat telat satu jam.
 
-* **Batas jam minimal.** Sebagian besar polis baru menghitung manfaat *delay* setelah keterlambatan mencapai durasi tertentu, misalnya 4 atau 6 jam berturut-turut, lalu dibayarkan per kelipatan jam tersebut sampai batas maksimal.
-* **Penerbangan lanjutan (*missed connection*).** Jika Anda membeli dua tiket terpisah secara mandiri, cek apakah polis menjamin ketinggalan pesawat sambungan atau hanya berlaku untuk satu kode *booking* (*connecting flight*).
-* **Keterlambatan bagasi.** Cek berapa jam minimal bagasi dinyatakan terlambat sejak Anda mendarat, dan apakah manfaatnya tetap berlaku saat penerbangan pulang ke kota asal.
+- **Batas jam minimal.** Sebagian besar polis baru menghitung manfaat *delay* setelah keterlambatan mencapai durasi tertentu, misalnya 4 atau 6 jam berturut-turut, lalu dibayarkan per kelipatan jam tersebut sampai batas maksimal.
+- **Penerbangan lanjutan (*missed connection*).** Jika Anda membeli dua tiket terpisah secara mandiri, cek apakah polis menjamin ketinggalan pesawat sambungan atau hanya berlaku untuk satu kode *booking* (*connecting flight*).
+- **Keterlambatan bagasi.** Cek berapa jam minimal bagasi dinyatakan terlambat sejak Anda mendarat, dan apakah manfaatnya tetap berlaku saat penerbangan pulang ke kota asal.
 
 Satu hal yang wajib diingat: hampir semua klaim keterlambatan memerlukan **surat keterangan tertulis dari maskapai** (*delay certificate* atau *Property Irregularity Report* untuk bagasi). Minta dokumen ini sebelum meninggalkan area bandara.
 
@@ -63,11 +81,11 @@ Selain itu, manfaat pembatalan biasanya tidak berlaku jika penyebabnya sudah ada
 
 ### 3. Biaya medis darurat di lokasi liburan
 
-Perubahan cuaca ekstrem—misalnya terbang dari Jakarta yang panas ke negara yang sedang musim dingin, atau kelelahan di perjalanan darat—membuat risiko jatuh sakit saat liburan meningkat.
+Perubahan cuaca ekstrem, misalnya terbang dari Jakarta yang panas ke negara yang sedang musim dingin, atau kelelahan di perjalanan darat, membuat risiko jatuh sakit saat liburan meningkat.
 
-* **Untuk perjalanan internasional,** perhatikan limit biaya medis, apakah ada layanan bantuan darurat 24 jam, serta mekanisme klaimnya (*cashless* dengan jaminan rumah sakit atau *reimburse* bayar dulu). Pastikan juga ada manfaat evakuasi medis darurat dan repatriasi.
-* **Untuk perjalanan domestik,** cek apakah biaya medis mencakup sakit dan kecelakaan, atau hanya kecelakaan saja. Periksa juga batas biaya rawat jalan dan rawat inap.
-* **Kondisi medis yang sudah ada (*pre-existing condition*).** Jika peserta memiliki riwayat penyakit tertentu—terutama lansia atau anak dengan kondisi khusus—tanyakan secara tertulis bagaimana polis memperlakukannya.
+- **Untuk perjalanan internasional,** perhatikan limit biaya medis, apakah ada layanan bantuan darurat 24 jam, serta mekanisme klaimnya (*cashless* dengan jaminan rumah sakit atau *reimburse* bayar dulu). Pastikan juga ada manfaat evakuasi medis darurat dan repatriasi.
+- **Untuk perjalanan domestik,** cek apakah biaya medis mencakup sakit dan kecelakaan, atau hanya kecelakaan saja. Periksa juga batas biaya rawat jalan dan rawat inap.
+- **Kondisi medis yang sudah ada (*pre-existing condition*).** Jika peserta memiliki riwayat penyakit tertentu, terutama lansia atau anak dengan kondisi khusus, tanyakan secara tertulis bagaimana polis memperlakukannya.
 
 ## Hal lain yang sering terlewat sebelum berangkat
 
@@ -102,7 +120,7 @@ Manfaat, pengecualian, dan keputusan klaim tetap mengikuti ketentuan polis yang 
 
 ## Siapkan perlindungan sesuai rute liburan Anda
 
-Beda tujuan, durasi, dan komposisi peserta, beda pula paket yang paling masuk akal. Bandingkan rincian manfaatnya dulu—terutama syarat *delay*, pembatalan, dan limit medis—sebelum melihat selisih premi.
+Beda tujuan, durasi, dan komposisi peserta, beda pula paket yang paling masuk akal. Bandingkan rincian manfaatnya dulu, terutama syarat *delay*, pembatalan, dan limit medis, sebelum melihat selisih premi.
 
 [Tanya Aditya soal polis untuk rute liburan Nataru Anda](https://wa.me/628170826886?text=Halo%20Aditya%2C%20boleh%20bantu%20hitungkan%20estimasi%20asuransi%20perjalanan%20untuk%20liburan%20akhir%20tahun%20kami%3F)
 
