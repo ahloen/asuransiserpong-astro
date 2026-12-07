@@ -1,0 +1,569 @@
+---
+import "../../styles/global.css";
+import StickyBar from "../../components/StickyBar.astro";
+import WaButton from "../../components/WaButton.astro";
+import WaModal from "../../components/WaModal.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import Wordmark from "../../components/Wordmark.astro";
+import { waLink } from "../../data/config";
+import {
+  BadgeCheck,
+  Building2,
+  Check,
+  CheckCheck,
+  ChevronDown,
+  Droplets,
+  FileText,
+  LifeBuoy,
+  MessageCircle,
+  Scale,
+  ShieldCheck,
+  Siren,
+  Smartphone,
+  Wrench,
+} from "lucide-astro";
+
+const heroMessage =
+  "Halo Aditya, saya dari [Area]. Mau minta hitungan asuransi mobil [Merek, Tipe, Tahun].";
+const compareMessage =
+  "Halo Aditya, saya mau bandingkan penawaran All Risk & TLO yang setara untuk mobil saya. Tipe & tahun: ";
+const zurichMessage =
+  "Halo Aditya, saya mau cek premi Zurich (Autocillin) untuk mobil saya. Tipe & tahun: ";
+const acaMessage =
+  "Halo Aditya, saya mau cek premi ACA Otomate untuk mobil saya. Tipe & tahun: ";
+const gardaMessage =
+  "Halo Aditya, saya mau cek premi Garda Oto untuk mobil saya. Tipe & tahun: ";
+const finalMessage =
+  "Halo Aditya, saya dari [Area]. Mau minta hitungan premi mobil [Merek, Tipe, Tahun].";
+
+const title = "Bandingkan Asuransi Mobil All Risk & TLO dalam 1 Chat | Serpong";
+const description =
+  "Hitungan setara Zurich (Autocillin), ACA Otomate & Garda Oto + bengkel resmi Serpong. Tanpa form panjang, tanpa spam telepon. Langsung dibalas Aditya via WA.";
+const canonicalUrl = "https://asuransiserpong.com/lp/asuransi-mobil";
+const ogImageUrl = "https://asuransiserpong.com/avatar-aditya.jpg";
+
+const faqs = [
+  {
+    question: "Apakah harganya lebih mahal dibanding beli langsung?",
+    answer:
+      "Tidak. Tarif premi mengikuti ketentuan OJK dan perusahaan asuransi terkait, tanpa biaya tambahan dari saya.",
+  },
+  {
+    question: "Apakah nomor WA saya akan ditelepon terus-menerus?",
+    answer:
+      "Tidak. Semua komunikasi dan pengiriman penawaran dilakukan lewat chat WhatsApp, sesuai kenyamanan Anda.",
+  },
+  {
+    question: "Bisa bantu cek penawaran dari dealer atau leasing?",
+    answer:
+      "Bisa. Kirimkan foto rinciannya ke WA, nanti saya bantu cek kelengkapan klausul dan perbandingan preminya secara gratis.",
+  },
+  {
+    question: "Bagaimana jika suatu saat mobil perlu klaim?",
+    answer:
+      "Cukup hubungi WA saya untuk panduan dokumen awal. Saya bantu ajukan klaim dan arahkan ke bengkel rekanan terdekat di Serpong.\n\nAtau, Anda juga bisa ajukan klaim mandiri melalui saluran resmi perusahaan asuransi Anda.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1b2b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="AsuransiSerpong" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={title} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <!-- LP khusus Google Ads: bukan untuk SEO organik, hindari duplikat dengan /asuransi-mobil -->
+    <meta name="robots" content="noindex,nofollow" />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+
+      function loadAnalytics() {
+        if (window.__analyticsLoaded) return;
+        window.__analyticsLoaded = true;
+
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l !== "dataLayer" ? "&l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "GTM-K73HS5XN");
+
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "zginh5pnml");
+      }
+
+      function scheduleAnalytics() {
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(loadAnalytics, { timeout: 2500 });
+        } else {
+          setTimeout(loadAnalytics, 1500);
+        }
+      }
+
+      if (document.readyState === "complete") scheduleAnalytics();
+      else window.addEventListener("load", scheduleAnalytics, { once: true });
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-K73HS5XN"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <a href="#main-content" class="skip-link">Lewati ke konten</a>
+
+    <!-- 1. Minimalist Top Bar (sticky, tanpa menu navigasi) -->
+    <header id="site-topbar" class="sticky top-0 z-40 border-b border-white/10 bg-ink/95 text-white backdrop-blur-md transition-transform duration-300 will-change-transform">
+      <div class="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-3 px-4 py-2">
+        <span class="min-w-0 text-white" aria-label="AsuransiSerpong.com oleh Aditya">
+          <Wordmark />
+        </span>
+        <div class="flex shrink-0 items-center gap-2.5">
+          <span class="type-fine hidden items-center gap-1.5 font-semibold text-white/75 sm:inline-flex">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa opacity-75 motion-reduce:animate-none"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-wa"></span>
+            </span>
+            Dibalas langsung oleh Aditya
+          </span>
+          <a
+            href={waLink(heroMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-message={heroMessage}
+            class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-wa px-4 text-[0.875rem] font-bold whitespace-nowrap text-wa-ink transition hover:bg-[#2fe074] active:scale-95"
+          >
+            <WhatsAppIcon class="h-4 w-4 shrink-0" />
+            Chat WA
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <article class="overflow-hidden bg-paper">
+        <!-- 2. Hero -->
+        <section id="hero" class="relative isolate overflow-hidden bg-ink px-5 pt-10 pb-12 text-white md:pt-14 md:pb-16">
+          <div aria-hidden="true" class="rain pointer-events-none -z-10 opacity-40"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute -top-28 -right-24 -z-10 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl"></div>
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="type-eyebrow inline-flex max-w-full items-center justify-center gap-2 text-sky-300/95">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" aria-hidden="true"></span>
+              <span>Asuransi mobil · BSD City · Gading Serpong · Alam Sutera · Bintaro</span>
+            </p>
+            <h1 class="type-hero mt-4 text-balance">
+              Bandingkan Asuransi Mobil <span class="hero-accent text-sky-300"><br />All Risk &amp; TLO dalam 1 Chat.</span><br />Premi Jelas, Bengkel Dekat
+            </h1>
+            <p class="type-lead mx-auto mt-5 max-w-[54ch] text-pretty text-white/75">
+              Hitungan setara asuransi Zurich (Autocillin), ACA (Otomate), dan Garda Oto.
+            </p>
+            <div class="mx-auto mt-7 max-w-xl">
+              <WaButton message={heroMessage} class="shimmer min-h-[52px] w-full text-[1.0625rem] md:px-10">
+                Minta Hitungan Premi via WA
+              </WaButton>
+              <p class="type-meta mt-2.5 font-medium text-white/65">
+                Dibalas langsung oleh Aditya · maks. 1–2 jam kerja (Senin–Sabtu)
+              </p>
+            </div>
+            <ul class="type-body-sm mx-auto mt-6 grid max-w-xl gap-2 text-left sm:grid-cols-3 sm:text-center">
+              <li class="flex items-center gap-2 rounded-2xl bg-white/[0.06] p-3 font-semibold text-white/90 sm:flex-col sm:gap-1 sm:text-center">
+                <Check class="h-5 w-5 shrink-0 text-wa" stroke-width={2.75} />
+                Tarif Sesuai Ketentuan OJK
+              </li>
+              <li class="flex items-center gap-2 rounded-2xl bg-white/[0.06] p-3 font-semibold text-white/90 sm:flex-col sm:gap-1 sm:text-center">
+                <Check class="h-5 w-5 shrink-0 text-wa" stroke-width={2.75} />
+                Tanpa KTP / STNK di Awal
+              </li>
+              <li class="flex items-center gap-2 rounded-2xl bg-white/[0.06] p-3 font-semibold text-white/90 sm:flex-col sm:gap-1 sm:text-center">
+                <Check class="h-5 w-5 shrink-0 text-wa" stroke-width={2.75} />
+                Dikirim via WA dalam 1–2 Jam Kerja
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3. Transparansi: contoh rincian (chat mockup) -->
+        <section id="contoh" class="bg-paper px-5 pt-14 pb-10 md:pt-20 md:pb-14">
+          <div class="mx-auto max-w-5xl md:grid md:grid-cols-2 md:items-center md:gap-14">
+            <div>
+              <p class="type-eyebrow inline-flex items-center gap-2 text-wa-deep">
+                <span class="h-1.5 w-1.5 rounded-full bg-wa-deep" aria-hidden="true"></span>
+                Contoh rincian yang Anda terima
+              </p>
+              <h2 class="type-section mt-3 text-balance">Bukan sekadar angka premi. Anda tahu persis apa yang ditanggung</h2>
+              <p class="type-section-lead mt-4 max-w-[52ch] text-pretty text-muted">
+                Ini bentuk penawaran yang Anda terima di WA: opsi setara, perluasan sudah disamakan, plus daftar bengkel resmi terdekat.
+              </p>
+              <div class="mt-6 hidden md:block">
+                <WaButton message={compareMessage} class="md:px-8">Bandingkan Penawaran Saya Sekarang</WaButton>
+              </div>
+            </div>
+            <div class="mt-7 md:mt-0">
+              <div class="overflow-hidden rounded-3xl border border-line bg-[#ece5dd] shadow-xl shadow-ink/10">
+                <div class="flex items-center gap-3 bg-[#0f5c4d] px-4 py-3 text-white">
+                  <img src="/avatar-aditya.jpg" alt="" width="40" height="40" class="h-10 w-10 rounded-full object-cover object-[50%_20%]" />
+                  <div class="leading-tight">
+                    <p class="text-[0.9375rem] font-bold tracking-[-0.01em]">Aditya</p>
+                    <p class="text-[0.75rem] font-medium text-white/75">online · contoh balasan</p>
+                  </div>
+                </div>
+                <div class="px-3 py-4">
+                  <div class="relative max-w-[94%] rounded-2xl rounded-tl-sm bg-white px-3.5 pt-2.5 pb-2 text-[0.9375rem] leading-[1.58] shadow-sm">
+                    <p class="text-[0.8125rem] font-bold text-[#0f7a6a]">Aditya</p>
+                    <div class="mt-1 space-y-1.5">
+                      <p>Halo Pak Hendra, ini hitungan All Risk (Bengkel Resmi) untuk Innova Zenix 2024 area BSD ya.</p>
+                      <p>Perluasannya sudah saya samakan, jadi ketiganya setara:</p>
+                    </div>
+                    <p class="mt-3 border-t border-line/70 pt-2.5"><strong class="font-semibold">Opsi 1 (Rekomendasi): Zurich — Rp10,2 jt/thn</strong></p>
+                    <ul class="mt-1.5 list-disc space-y-1 pl-5 marker:text-muted">
+                      <li>Termasuk banjir, TJH pihak ketiga &amp; derek 24 jam (Zurich Care)</li>
+                      <li>Klaim via aplikasi Autocillin Mobile</li>
+                      <li>24 bengkel resmi + 10 umum di sekitar Serpong</li>
+                    </ul>
+                    <p class="mt-2.5 border-t border-line/70 pt-2.5">Pembanding ACA &amp; Garda Oto saya lampirkan di PDF bawah ini ya, Pak.</p>
+                    <div class="mt-2.5 flex items-center gap-3 rounded-xl bg-[#f0f2f5] p-2.5">
+                      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-red-500 text-white"><FileText class="h-5 w-5" /></span>
+                      <div class="min-w-0 leading-tight">
+                        <p class="truncate text-[0.875rem] font-semibold">hitungan_zenix_2024_BSD.pdf</p>
+                        <p class="mt-0.5 text-[0.75rem] font-medium text-muted">PDF · Perbandingan 3 merek</p>
+                      </div>
+                    </div>
+                    <p class="type-fine mt-1.5 flex items-center justify-end gap-1 font-medium text-muted tabular-nums">10:23 <CheckCheck class="h-4 w-4 text-sky-500" aria-label="Terbaca" /></p>
+                  </div>
+                </div>
+              </div>
+              <p class="type-fine mt-3 text-center text-muted">Contoh ilustrasi. Premi dan rekanan bengkel menyesuaikan data kendaraan Anda.</p>
+              <div class="mt-5 md:hidden">
+                <WaButton message={compareMessage} class="min-h-[52px] w-full">Bandingkan Penawaran Saya Sekarang</WaButton>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Tiga merek -->
+        <section class="border-y border-line bg-white px-5 py-16 md:py-24">
+          <div class="mx-auto max-w-6xl">
+            <div class="mx-auto max-w-2xl text-center">
+              <p class="type-eyebrow text-wa-deep">Pilihan produk resmi</p>
+              <h2 class="type-section mt-3 text-balance">3 merek andalan, dibandingkan secara setara</h2>
+              <p class="type-section-lead mt-4 text-pretty text-muted">Semua dihitung dengan perluasan yang sama, jadi Anda membandingkan hal yang sama.</p>
+            </div>
+            <div class="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
+              <article class="relative flex flex-col rounded-3xl border-2 border-wa-deep bg-paper p-5 md:p-6">
+                <span class="type-fine absolute -top-3 left-5 rounded-full bg-wa-deep px-3 py-1 font-bold tracking-wide text-white uppercase">★ Pilihan populer</span>
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-wa text-wa-ink"><ShieldCheck class="h-6 w-6" /></span>
+                <h3 class="type-panel-title mt-4">Zurich (Autocillin)</h3>
+                <p class="type-card-body mt-1.5 text-muted">Paling praktis untuk klaim digital dan bengkel resmi area Serpong.</p>
+                <ul class="type-card-body mt-4 grid gap-2.5 border-t border-line/70 pt-4 text-ink/85">
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Klaim via aplikasi Autocillin Mobile</span></li>
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Bengkel resmi &amp; Autocillin Garage BSD – Alam Sutera</span></li>
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Derek 24 jam Zurich Care</span></li>
+                </ul>
+                <div class="mt-auto pt-5"><WaButton message={zurichMessage} size="md" class="w-full">Cek Premi Zurich via WA</WaButton></div>
+              </article>
+              <article class="flex flex-col rounded-3xl border border-line bg-paper p-5 md:p-6">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-white text-wa-deep ring-1 ring-line"><Building2 class="h-6 w-6" /></span>
+                <h3 class="type-panel-title mt-4">ACA Otomate</h3>
+                <p class="type-card-body mt-1.5 text-muted">Paket All Risk terintegrasi untuk pemakaian harian.</p>
+                <ul class="type-card-body mt-4 grid gap-2.5 border-t border-line/70 pt-4 text-ink/85">
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Fasilitas taksi saat mobil di bengkel</span></li>
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Jaringan rekanan luas Tangerang Selatan</span></li>
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Cocok untuk mobil operasional keluarga</span></li>
+                </ul>
+                <div class="mt-auto pt-5"><WaButton message={acaMessage} size="md" variant="outline" class="w-full">Cek Premi ACA via WA</WaButton></div>
+              </article>
+              <article class="flex flex-col rounded-3xl border border-line bg-paper p-5 md:p-6">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-white text-wa-deep ring-1 ring-line"><Siren class="h-6 w-6" /></span>
+                <h3 class="type-panel-title mt-4">Garda Oto</h3>
+                <p class="type-card-body mt-1.5 text-muted">Unggul di layanan darurat dan bengkel grup Astra.</p>
+                <ul class="type-card-body mt-4 grid gap-2.5 border-t border-line/70 pt-4 text-ink/85">
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Garda Siaga 24 jam di jalan raya</span></li>
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Lapor klaim via aplikasi myGarda</span></li>
+                  <li class="flex gap-2"><Check class="mt-0.5 h-4.5 w-4.5 shrink-0 text-wa-deep" stroke-width={3} /><span>Dukungan bengkel resmi grup Astra</span></li>
+                </ul>
+                <div class="mt-auto pt-5"><WaButton message={gardaMessage} size="md" variant="outline" class="w-full">Cek Premi Garda Oto via WA</WaButton></div>
+              </article>
+            </div>
+            <p class="type-fine mx-auto mt-6 max-w-xl text-center text-balance text-muted">
+              Ketersediaan produk, manfaat, dan bengkel rekanan mengikuti polis tiap perusahaan asuransi.
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. Tiga hal yang dicek -->
+        <section class="bg-paper px-5 py-16 md:py-24">
+          <div class="mx-auto max-w-6xl">
+            <div class="max-w-2xl">
+              <p class="type-eyebrow text-wa-deep">Standar pengecekan AsuransiSerpong</p>
+              <h2 class="type-section mt-3 text-balance">Polis Anda benar-benar siap pakai di Serpong</h2>
+              <p class="type-section-lead mt-4 text-pretty text-muted">Tiga hal ini selalu saya cek sebelum mengirim hitungan, supaya tidak ada kejutan di belakang.</p>
+            </div>
+            <div class="mt-8 grid gap-3 md:grid-cols-3">
+              <article class="rounded-3xl border border-line bg-white p-5 md:p-6">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-wa-soft text-wa-deep"><Wrench class="h-5 w-5" /></span>
+                <h3 class="type-card-title mt-4 text-balance">Bengkel langganan masuk rekanan</h3>
+                <p class="type-card-body mt-2 text-pretty text-muted">
+                  Saya cek bengkel Anda di koridor BSD, Gading Serpong, atau Alam Sutera terdaftar di polis.
+                </p>
+              </article>
+              <article class="rounded-3xl border border-line bg-white p-5 md:p-6">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-wa-soft text-wa-deep"><Droplets class="h-5 w-5" /></span>
+                <h3 class="type-card-title mt-4 text-balance">Banjir &amp; TJH dihitung di awal</h3>
+                <p class="type-card-body mt-2 text-pretty text-muted">
+                  Perluasan banjir dan TJH langsung dihitung transparan, tanpa selisih harga mendadak.
+                </p>
+              </article>
+              <article class="rounded-3xl border border-line bg-white p-5 md:p-6">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-wa-soft text-wa-deep"><Scale class="h-5 w-5" /></span>
+                <h3 class="type-card-title mt-4 text-balance">All Risk atau TLO yang rasional</h3>
+                <p class="type-card-body mt-2 text-pretty text-muted">
+                  Disesuaikan usia mobil: All Risk menyeluruh atau TLO untuk kehilangan &amp; kerusakan berat.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Cara kerja -->
+        <section class="border-y border-line bg-white px-5 py-16 md:py-24">
+          <div class="mx-auto max-w-5xl">
+            <div class="max-w-2xl">
+              <p class="type-eyebrow text-wa-deep">Cara kerja</p>
+              <h2 class="type-section mt-3 text-balance">Dari tanya harga hingga polis terbit, semua via WA</h2>
+            </div>
+            <ol class="relative mt-10 grid gap-8 md:grid-cols-3 md:gap-7">
+              <div aria-hidden="true" class="absolute top-6 right-[16%] left-[16%] hidden h-px bg-line md:block"></div>
+              <li class="relative flex gap-4 md:block">
+                <span class="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.875rem] font-extrabold text-white ring-4 ring-white">01</span>
+                <div class="md:mt-5">
+                  <h3 class="type-card-title text-balance">Kirim info mobil · 30 detik</h3>
+                  <p class="type-card-body mt-2 text-pretty text-muted">Merek, tipe, tahun, dan area tinggal via WA. Belum perlu KTP/STNK.</p>
+                </div>
+              </li>
+              <li class="relative flex gap-4 md:block">
+                <span class="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.875rem] font-extrabold text-white ring-4 ring-white">02</span>
+                <div class="md:mt-5">
+                  <h3 class="type-card-title text-balance">Terima 2–3 opsi setara</h3>
+                  <p class="type-card-body mt-2 text-pretty text-muted">Ringkasan premi resmi + bengkel terdekat dalam 1–2 jam kerja. Lanjut atau tidak, terserah Anda.</p>
+                </div>
+              </li>
+              <li class="relative flex gap-4 md:block">
+                <span class="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wa font-display text-[0.875rem] font-extrabold text-wa-ink ring-4 ring-white">03</span>
+                <div class="md:mt-5">
+                  <h3 class="type-card-title text-balance">Cocok? Baru kirim dokumen</h3>
+                  <p class="type-card-body mt-2 text-pretty text-muted">Polis atas nama Anda, bayar langsung ke rekening perusahaan/pialang berizin OJK.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="mt-10 flex items-center gap-3 rounded-2xl border border-wa-deep/20 bg-wa-soft px-4 py-3.5">
+              <BadgeCheck class="h-5 w-5 shrink-0 text-wa-deep" />
+              <p class="type-card-body text-pretty font-semibold text-wa-ink">
+                Tidak perlu tatap muka, cukup dari chat WA.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Profil + FAQ -->
+        <section class="bg-paper px-5 py-16 md:py-24">
+          <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
+            <div>
+              <article class="overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-ink/5">
+                <div class="relative">
+                  <img
+                    src="/aditya.jpg"
+                    alt="Aditya, mitra pemasar asuransi di Serpong"
+                    width="640"
+                    height="640"
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover object-[50%_25%]"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent p-5 pt-16 text-white">
+                    <p class="type-subsection leading-none">Aditya</p>
+                    <p class="type-meta mt-1.5 font-medium text-white/85">Mitra Pemasar Asuransi · tinggal di BSD City</p>
+                  </div>
+                </div>
+                <div class="p-5 md:p-6">
+                  <blockquote class="border-l-[3px] border-wa-deep/60 pl-4">
+                    <p class="type-lead font-semibold text-pretty text-ink">
+                      &ldquo;Halo, saya Aditya. <br />Tinggal di BSD Serpong. Saya bantu warga Serpong bandingkan polis mobil secara objektif, sampai dapat bengkel terdekat dan pendampingan klaim.&rdquo;
+                    </p>
+                  </blockquote>
+                  <ul class="mt-5 grid gap-2">
+                    <li class="flex items-start gap-3 rounded-2xl bg-paper p-3.5">
+                      <MessageCircle class="mt-0.5 h-5 w-5 shrink-0 text-wa-deep" />
+                      <div class="type-body-sm leading-relaxed">
+                        <p class="font-bold text-ink">Chat langsung dengan saya</p>
+                        <p class="mt-0.5 text-muted">Tanpa bot, tanpa telemarketing.</p>
+                      </div>
+                    </li>
+                    <li class="flex items-start gap-3 rounded-2xl bg-paper p-3.5">
+                      <ShieldCheck class="mt-0.5 h-5 w-5 shrink-0 text-wa-deep" />
+                      <div class="type-body-sm leading-relaxed">
+                        <p class="font-bold text-ink">Data Anda tidak disebar</p>
+                        <p class="mt-0.5 text-muted">KTP/STNK hanya diminta setelah Anda cocok.</p>
+                      </div>
+                    </li>
+                    <li class="flex items-start gap-3 rounded-2xl bg-paper p-3.5">
+                      <LifeBuoy class="mt-0.5 h-5 w-5 shrink-0 text-wa-deep" />
+                      <div class="type-body-sm leading-relaxed">
+                        <p class="font-bold text-ink">Didampingi saat klaim</p>
+                        <p class="mt-0.5 text-muted">Dibantu dokumen + diarahkan ke bengkel terdekat.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div>
+              <p class="type-eyebrow text-wa-deep">Pertanyaan Umum</p>
+              <h2 class="type-section mt-3 text-balance">Yang sering ditanyakan sebelum chat</h2>
+              <div class="mt-6 grid content-start gap-3">
+                {faqs.map((faq) => (
+                  <details class="group rounded-2xl border border-line bg-white p-5 open:border-wa-deep/30 open:shadow-lg open:shadow-ink/5">
+                    <summary class="flex min-h-8 cursor-pointer list-none items-center justify-between gap-4 font-display text-[1rem] leading-snug font-bold marker:hidden [&::-webkit-details-marker]:hidden">
+                      {faq.question}
+                      <ChevronDown class="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" />
+                    </summary>
+                    <div class="max-w-[52ch] pr-2 pt-2 md:pr-7">
+                      {faq.answer.split("\n\n").map((para) => (
+                        <p class="type-card-body mt-2 text-pretty text-muted first:mt-0">{para}</p>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+              </div>
+              <div class="mt-5 flex items-start gap-3 rounded-2xl border border-line bg-white p-4">
+                <Smartphone class="mt-0.5 h-5 w-5 shrink-0 text-wa-deep" />
+                <div class="type-card-body">
+                  <p class="font-bold text-ink">Masih ragu soal bengkel, banjir, atau All Risk vs TLO?</p>
+                  <p class="mt-0.5 text-muted">Tanyakan langsung. Gratis, tanpa komitmen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Final CTA -->
+        <section class="relative isolate overflow-hidden bg-ink px-5 py-16 text-white md:py-24">
+          <div aria-hidden="true" class="rain pointer-events-none -z-10 opacity-45"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl"></div>
+          <div class="mx-auto max-w-2xl text-center">
+            <img src="/avatar-aditya.jpg" alt="Potret Aditya, mitra pemasar asuransi di Serpong" width="72" height="72" loading="lazy" class="mx-auto mb-5 h-[72px] w-[72px] rounded-full object-cover object-[50%_20%] ring-4 ring-wa/60" />
+            <h2 class="type-section mx-auto max-w-[22ch] text-balance">Cek hitungan premi mobil Anda sekarang</h2>
+            <p class="type-lead mt-3 text-white/70">Gratis, tanpa komitmen.</p>
+            <WaButton message={finalMessage} class="shimmer mt-8 min-h-[52px] w-full md:w-auto md:px-10">
+              Minta Hitungan Premi via WA
+            </WaButton>
+            <p class="type-meta mx-auto mt-3 max-w-md font-medium text-white/65">
+              Dibalas langsung oleh Aditya dalam 1–2 jam kerja
+            </p>
+            <p class="type-fine mx-auto mt-4 max-w-md text-white/55">
+              Jam Operasional: Senin–Sabtu 09.00–18.00 WIB<br />
+              <span class="mt-1 inline-block">(Pesan di luar jam kerja dibalas pada pagi hari kerja berikutnya)</span>
+            </p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <!-- Footer legal khusus LP (tanpa menu navigasi) -->
+    <footer class="border-t border-white/10 bg-[#07121d] px-5 pt-8 pb-8 text-white/70">
+      <div class="mx-auto max-w-5xl">
+        <p class="type-meta text-center leading-relaxed text-white/65" data-nosnippet>
+          <span class="block">AsuransiSerpong.com · Aditya, Mitra Pemasar PT Mitra Jasa Pratama (Qoala), berizin dan diawasi OJK | Nomor Izin KEP-7767/MD/1986.</span>
+          <span class="mt-1 block">AsuransiSerpong.com adalah website pribadi Aditya selaku Mitra Pemasar, bukan website resmi Qoala ataupun PT Mitra Jasa Pratama. <br />Persetujuan, premi final, dan klaim diputuskan perusahaan asuransi. © 2026</span>
+        </p>
+      </div>
+    </footer>
+
+    <StickyBar message={heroMessage} />
+    <WaModal />
+    <style>
+      @media (max-width: 767.98px) {
+        #site-topbar.topbar-hidden {
+          transform: translateY(-110%);
+        }
+      }
+    </style>
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById("site-topbar");
+        if (!bar) return;
+        var lastY = window.scrollY;
+        var ticking = false;
+        var MOBILE_BP = 768;
+        function isMobile() {
+          return window.innerWidth < MOBILE_BP;
+        }
+        function update() {
+          ticking = false;
+          var y = window.scrollY;
+          if (!isMobile()) {
+            bar.classList.remove("topbar-hidden");
+            lastY = y;
+            return;
+          }
+          var dy = y - lastY;
+          // Selalu tampil saat di paling atas
+          if (y <= 80) {
+            bar.classList.remove("topbar-hidden");
+          } else if (dy > 6 && y > 160) {
+            // Scroll down -> sembunyikan
+            bar.classList.add("topbar-hidden");
+          } else if (dy < -4) {
+            // Scroll up -> tampilkan
+            bar.classList.remove("topbar-hidden");
+          }
+          lastY = y;
+        }
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () {
+          bar.classList.remove("topbar-hidden");
+          lastY = window.scrollY;
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

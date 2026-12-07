@@ -61,7 +61,7 @@ export default defineConfig({
     '/bengkel-rekanan-asuransi-mobil/jakarta-raya': '/bengkel-rekanan-asuransi-mobil',
   },
   integrations: [sitemap({
-    filter: (page) => !page.includes('/archive/'),
+    filter: (page) => !page.includes('/archive/') && !page.includes('/lp/'),
     serialize(item) {
       const path = new URL(item.url).pathname;
       const blogSlug = path.match(/^\/blog\/([^/]+)\/?$/)?.[1];

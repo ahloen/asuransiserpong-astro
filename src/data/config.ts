@@ -92,7 +92,7 @@ export const FOOTER_LINKS = [
 export const BLOG_LINK = { href: "/blog", label: "Artikel" } as const;
 
 export const WORKING_HOURS =
-  "Jam kerja: Senin–Jumat 09.00–18.00, Sabtu 09.00–14.00. Chat di luar jam itu, saya balas pada jam kerja berikutnya.";
+  "Jam kerja: Senin–Sabtu 09.00–18.00. Chat di luar jam itu, saya balas pada jam kerja berikutnya.";
 
 /** Versi ringkas untuk hero, CTA penutup, dan bawah tombol. */
 export const RESPONSE_TIME =
