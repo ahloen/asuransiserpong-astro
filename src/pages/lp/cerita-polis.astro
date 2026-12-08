@@ -1,0 +1,481 @@
+---
+import "../../styles/global.css";
+import StickyBar from "../../components/StickyBar.astro";
+import WaButton from "../../components/WaButton.astro";
+import WaModal from "../../components/WaModal.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import Wordmark from "../../components/Wordmark.astro";
+import { waLink } from "../../data/config";
+import {
+  BadgeCheck,
+  Check,
+  CheckCheck,
+  Droplets,
+  FileText,
+  Scale,
+  Wrench,
+} from "lucide-astro";
+
+const waMessage =
+  "Halo Aditya, saya habis baca cerita cek polis di AsuransiSerpong. Mau minta bantu cek asuransi mobil saya.";
+const midMessage =
+  "Halo Aditya, saya habis baca cerita cek polis di AsuransiSerpong. Saya pegang penawaran perpanjangan, bisa bantu cek kelengkapannya?";
+
+const title =
+  "Lebih Murah Rp350 Ribu, Tapi Banjir Tidak Ditanggung: Cerita Perpanjangan Asuransi Mobil di BSD";
+const description =
+  "Catatan warga BSD soal perpanjangan asuransi mobil: kenapa penawaran yang Rp350 ribu lebih murah ternyata belum termasuk banjir, TJH, dan bengkel resmi. Cek gratis via WA sebelum transfer.";
+const canonicalUrl = "https://asuransiserpong.com/lp/cerita-polis";
+const ogImageUrl = "https://asuransiserpong.com/lp/cerita-polis/hero-banjir-creta.webp";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title} | AsuransiSerpong</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1b2b" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="AsuransiSerpong" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Hyundai Creta putih menerobos genangan banjir di jalan kawasan Serpong" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <!-- LP khusus Google Ads: fokus trafik iklan, jangan diindeks organik -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+
+      function loadAnalytics() {
+        if (window.__analyticsLoaded) return;
+        window.__analyticsLoaded = true;
+
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l !== "dataLayer" ? "&l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "GTM-K73HS5XN");
+
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "zginh5pnml");
+      }
+
+      function scheduleAnalytics() {
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(loadAnalytics, { timeout: 2500 });
+        } else {
+          setTimeout(loadAnalytics, 1500);
+        }
+      }
+
+      if (document.readyState === "complete") scheduleAnalytics();
+      else window.addEventListener("load", scheduleAnalytics, { once: true });
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-K73HS5XN"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <a href="#main-content" class="skip-link">Lewati ke konten</a>
+
+    <!-- Zero-distraction top bar: tanpa menu navigasi keluar -->
+    <header id="site-topbar" class="sticky top-0 z-40 border-b border-white/10 bg-ink/95 text-white backdrop-blur-md transition-transform duration-300 will-change-transform">
+      <div class="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-3 px-4 py-2">
+        <span class="min-w-0 text-white" aria-label="AsuransiSerpong.com oleh Aditya">
+          <Wordmark />
+        </span>
+        <div class="flex shrink-0 items-center gap-2.5">
+          <span class="type-fine hidden items-center gap-1.5 font-semibold text-white/75 sm:inline-flex">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa opacity-75 motion-reduce:animate-none"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-wa"></span>
+            </span>
+            Dibalas Langsung oleh Aditya
+          </span>
+          <a
+            href={waLink(waMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-message={waMessage}
+            class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-wa px-4 text-[0.875rem] font-bold whitespace-nowrap text-wa-ink transition hover:bg-[#2fe074] active:scale-95"
+          >
+            <WhatsAppIcon class="h-4 w-4 shrink-0" />
+            Chat WA
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <article class="bg-paper">
+        <!-- 1. Header editorial (above the fold) -->
+        <section id="hero" class="px-5 pt-10 pb-8 md:pt-14 md:pb-10">
+          <div class="mx-auto max-w-[42rem]">
+            <p class="type-eyebrow inline-flex items-center gap-2 text-wa-deep">
+              <span class="h-1.5 w-1.5 rounded-full bg-wa-deep" aria-hidden="true"></span>
+              Catatan warga BSD · Perpanjangan asuransi mobil
+            </p>
+            <h1 class="type-section mt-4 text-balance">
+              Lebih Murah Rp350 Ribu, Tapi Banjir Tidak Ditanggung: Cerita Perpanjangan Asuransi Mobil di BSD
+            </h1>
+            <div class="mt-5 flex items-center gap-3 border-y border-line/80 py-3.5">
+              <img
+                src="/avatar-aditya.jpg"
+                alt="Aditya"
+                width="44"
+                height="44"
+                class="h-11 w-11 rounded-full object-cover object-[50%_20%]"
+              />
+              <div class="leading-snug">
+                <p class="type-body-sm font-bold text-ink">Ditulis oleh Aditya · Warga BSD City</p>
+                <p class="type-meta text-muted">Waktu baca 2 menit</p>
+              </div>
+            </div>
+            <p class="type-fine mt-3 text-muted italic">
+              Kisah ini gabungan dari beberapa kasus yang pernah saya bantu. Nama dan detail kendaraan disamarkan.
+            </p>
+          </div>
+        </section>
+
+        <!-- Hero image -->
+        <div class="px-5 pb-2">
+          <figure class="mx-auto max-w-[42rem]">
+            <img
+              src="/lp/cerita-polis/hero-banjir-creta.webp"
+              alt="Hyundai Creta putih menerobos genangan banjir di jalan kawasan Serpong saat hujan deras"
+              width="1600"
+              height="900"
+              fetchpriority="high"
+              class="aspect-[16/9] w-full rounded-3xl border border-line bg-white object-cover shadow-xl shadow-ink/10"
+            />
+            <figcaption class="type-fine mt-2.5 text-center text-muted">
+              Rute harian Serpong–BSD–Bintaro punya titik genangan saat hujan deras. Di sinilah klausul banjir jadi penentu.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 2. Paragraf pembuka -->
+        <section class="px-5 py-8">
+          <div class="mx-auto max-w-[42rem]">
+            <div class="type-lead space-y-5 text-pretty text-ink/85">
+              <p>
+                Setiap bulan, selalu ada beberapa pemilik mobil di sekitar BSD, Gading Serpong, dan Alam Sutera yang
+                mengirimi saya foto penawaran perpanjangan asuransi mereka lewat WhatsApp.
+              </p>
+              <p>
+                Polanya hampir selalu sama. Polis tahun pertama dari dealer atau leasing akan habis bulan depan, lalu
+                masuk pesan penawaran perpanjangan yang angkanya terlihat lebih hemat Rp300 ribu hingga Rp450 ribu
+                dibanding penawaran lain.
+              </p>
+              <p>
+                Sekilas, penawaran yang lebih murah tentu terasa menarik. Tinggal transfer, polis terbit, urusan selesai.
+                Sampai suatu hari, salah satu tetangga di BSD, sebut saja Pak Yosafat, mengirimkan rincian penawaran
+                perpanjangan Hyundai Creta miliknya sebelum ia mentransfer pembayaran.
+              </p>
+            </div>
+            <figure class="mt-8">
+              <img
+                src="/lp/cerita-polis/baca-polis-carport.webp"
+                alt="Pemilik mobil membaca rincian penawaran perpanjangan asuransi di carport rumah kawasan BSD"
+                width="1600"
+                height="1067"
+                loading="lazy"
+                class="aspect-[3/2] w-full rounded-3xl border border-line bg-white object-cover shadow-lg shadow-ink/5"
+              />
+              <figcaption class="type-fine mt-2.5 text-center text-muted">
+                Yang dicek Pak Yosafat sebelum transfer: rincian klausulnya, bukan cuma angka premi di bawah.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 3. Titik balik & edukasi halus -->
+        <section class="border-y border-line bg-white px-5 py-12 md:py-16">
+          <div class="mx-auto max-w-[42rem]">
+            <p class="type-eyebrow text-wa-deep">Yang luput dari perhatian</p>
+            <h2 class="type-subsection mt-3 text-balance">
+              Begitu rinciannya dibaca baris per baris dan dibandingkan secara setara, terlihat mengapa angka awalnya tampak lebih murah
+            </h2>
+            <p class="type-card-body mt-4 text-pretty text-muted">
+              Ada tiga detail penting yang sering luput saat pemilik mobil hanya melihat total premi di bagian paling bawah.
+            </p>
+
+            <ol class="mt-7 grid gap-4">
+              <li class="rounded-3xl border border-line bg-paper p-5 md:p-6">
+                <div class="flex items-start gap-3.5">
+                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink text-sky-300"><Droplets class="h-5.5 w-5.5" /></span>
+                  <div>
+                    <p class="type-fine font-bold tracking-widest text-muted uppercase">01</p>
+                    <h3 class="type-card-title mt-1">Harga dasar belum termasuk perluasan banjir</h3>
+                  </div>
+                </div>
+                <p class="type-card-body mt-3.5 text-pretty text-ink/80">
+                  Penawaran murah sering memakai tarif dasar tanpa perluasan banjir dan angin topan. Padahal rute harian
+                  warga Serpong, mulai dari akses tol BSD, jalan raya Serpong, hingga area Bintaro, punya titik genangan
+                  saat hujan deras. Tanpa klausul perluasan ini, klaim kerusakan akibat menerobos banjir berisiko ditolak.
+                </p>
+              </li>
+              <li class="rounded-3xl border border-line bg-paper p-5 md:p-6">
+                <div class="flex items-start gap-3.5">
+                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink text-sky-300"><Scale class="h-5.5 w-5.5" /></span>
+                  <div>
+                    <p class="type-fine font-bold tracking-widest text-muted uppercase">02</p>
+                    <h3 class="type-card-title mt-1">Limit tanggung jawab hukum pihak ketiga (TJH) terlalu kecil</h3>
+                  </div>
+                </div>
+                <p class="type-card-body mt-3.5 text-pretty text-ink/80">
+                  Berkendara di koridor BSD, Gading Serpong, dan Alam Sutera berarti berbagi jalan dengan banyak mobil
+                  kelas menengah ke atas dan kendaraan listrik. Jika terjadi senggolan yang melibatkan kendaraan lain,
+                  limit TJH yang kecil membuat pemilik mobil tetap harus menombok selisih biaya perbaikannya.
+                </p>
+                <figure class="mt-4 overflow-hidden rounded-2xl border border-line/70">
+                  <img
+                    src="/lp/cerita-polis/cek-baret-bemper.webp"
+                    alt="Pemilik mobil memeriksa baret di bemper depan setelah senggolan di jalan kawasan Serpong"
+                    width="1600"
+                    height="1067"
+                    loading="lazy"
+                    class="aspect-[16/9] w-full object-cover"
+                  />
+                </figure>
+                <p class="type-fine mt-2 text-muted">Senggolan kecil di jalan ramai bisa jadi mahal kalau limit TJH tidak memadai.</p>
+              </li>
+              <li class="rounded-3xl border border-line bg-paper p-5 md:p-6">
+                <div class="flex items-start gap-3.5">
+                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink text-sky-300"><Wrench class="h-5.5 w-5.5" /></span>
+                  <div>
+                    <p class="type-fine font-bold tracking-widest text-muted uppercase">03</p>
+                    <h3 class="type-card-title mt-1">Rekanan bengkel resmi dekat rumah</h3>
+                  </div>
+                </div>
+                <p class="type-card-body mt-3.5 text-pretty text-ink/80">
+                  Tidak semua paket perpanjangan otomatis mencakup bengkel resmi merek mobil Anda di area Tangerang Selatan.
+                  Beberapa paket hanya mengarahkan ke bengkel rekanan umum atau bengkel di luar kota, sehingga mengantar
+                  dan mengambil unit memakan waktu.
+                </p>
+                <figure class="mt-4 overflow-hidden rounded-2xl border border-line/70">
+                  <img
+                    src="/lp/cerita-polis/bengkel-resmi-creta.webp"
+                    alt="Hyundai Creta putih diperiksa mekanik di bengkel resmi yang bersih dan terang"
+                    width="1600"
+                    height="1067"
+                    loading="lazy"
+                    class="aspect-[16/9] w-full object-cover"
+                  />
+                </figure>
+                <p class="type-fine mt-2 text-muted">Bengkel resmi yang dekat rumah menghemat waktu antar-jemput saat klaim.</p>
+              </li>
+            </ol>
+
+            <!-- CTA kecil tengah artikel -->
+            <div id="contoh" class="mt-8 rounded-3xl bg-ink p-6 text-center text-white md:p-8">
+              <p class="type-card-title text-balance">Sedang pegang penawaran perpanjangan?</p>
+              <p class="type-card-body mt-2 text-pretty text-white/75">
+                Kirim fotonya ke saya, nanti saya bantu cek kelengkapannya — gratis, tanpa komitmen.
+              </p>
+              <WaButton message={midMessage} class="shimmer mt-5 w-full md:w-auto md:px-8">
+                Kirim via WA →
+              </WaButton>
+              <p class="type-fine mt-3 font-medium text-white/60">Dibalas langsung oleh Aditya · maks. 1–2 jam kerja</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Solusi & bukti nyata -->
+        <section class="bg-paper px-5 py-12 md:py-16">
+          <div class="mx-auto max-w-[42rem]">
+            <p class="type-eyebrow text-wa-deep">Solusi &amp; bukti nyata</p>
+            <h2 class="type-subsection mt-3 text-balance">Kasus Pak Yosafat: selisih Rp350 ribu setelah dibuat setara</h2>
+            <div class="type-lead mt-5 space-y-5 text-pretty text-ink/85">
+              <p>
+                Dalam kasus Pak Yosafat, penawarannya perlu disetarakan dulu: setelah perluasan banjir, angin topan, dan
+                TJH dimasukkan agar perlindungannya setara, hitungannya berselisih sekitar Rp350 ribu per tahun.
+              </p>
+              <p>
+                Saat klausul dibuat setara, total premi dari merek besar seperti Zurich (Autocillin), ACA Otomate, dan
+                Garda Oto sering kali tidak berbeda jauh. Bedanya ada pada ekosistem bengkel rekanan dan kemudahan
+                aplikasi klaim.
+              </p>
+              <p>
+                Karena itu, setiap kali warga Serpong meminta bantuan mengecek penawaran mobilnya, saya mengirim ringkasan
+                hitungan yang sudah lengkap sejak awal, bukan angka mentah yang klausulnya masih kosong. Seperti inilah
+                bentuknya:
+              </p>
+            </div>
+
+            <!-- Mockup bubble chat WA -->
+            <div class="mt-7 overflow-hidden rounded-3xl border border-line bg-[#ece5dd] shadow-xl shadow-ink/10">
+              <div class="flex items-center gap-3 bg-[#0f5c4d] px-4 py-3 text-white">
+                <img src="/avatar-aditya.jpg" alt="" width="40" height="40" class="h-10 w-10 rounded-full object-cover object-[50%_20%]" />
+                <div class="leading-tight">
+                  <p class="text-[0.9375rem] font-bold tracking-[-0.01em]">Aditya</p>
+                  <p class="text-[0.75rem] font-medium text-white/75">online · contoh balasan</p>
+                </div>
+              </div>
+              <div class="px-3 py-4">
+                <div class="relative max-w-[94%] rounded-2xl rounded-tl-sm bg-white px-3.5 pt-2.5 pb-2 text-[0.9375rem] leading-[1.58] shadow-sm">
+                  <p class="text-[0.8125rem] font-bold text-[#0f7a6a]">Aditya</p>
+                  <div class="mt-1 space-y-1.5">
+                    <p>Halo Pak Yosafat. Ini hitungan All Risk (bengkel resmi) untuk Hyundai Creta 2024 area BSD ya, Pak. Perluasannya sudah saya samakan agar perbandingannya setara:</p>
+                  </div>
+                  <p class="mt-3 border-t border-line/70 pt-2.5"><strong class="font-semibold">Opsi Utama: Zurich (Autocillin), Rp[Y] jt/thn</strong></p>
+                  <ul class="mt-1.5 list-disc space-y-1 pl-5 marker:text-muted">
+                    <li>Sudah termasuk perluasan banjir, angin topan, dan TJH pihak ketiga</li>
+                    <li>Derek darurat 24 jam (Zurich Care) dan klaim lewat aplikasi Autocillin Mobile</li>
+                    <li>Akses bengkel resmi dan Autocillin Garage di sekitar BSD, Gading Serpong, dan Alam Sutera</li>
+                  </ul>
+                  <p class="mt-2.5 border-t border-line/70 pt-2.5">Saya taruh di urutan pertama karena rekanan bengkelnya paling dekat dengan area Bapak. Untuk pembanding (ACA Otomate dan Garda Oto), rincian PDF resminya sudah saya lampirkan di bawah ya, Pak.</p>
+                  <div class="mt-2.5 flex items-center gap-3 rounded-xl bg-[#f0f2f5] p-2.5">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-red-500 text-white"><FileText class="h-5 w-5" /></span>
+                    <div class="min-w-0 leading-tight">
+                      <p class="truncate text-[0.875rem] font-semibold">hitungan_creta_2024_BSD.pdf</p>
+                      <p class="mt-0.5 text-[0.75rem] font-medium text-muted">PDF · Perbandingan 3 merek</p>
+                    </div>
+                  </div>
+                  <p class="type-fine mt-1.5 flex items-center justify-end gap-1 font-medium text-muted tabular-nums">10:23 <CheckCheck class="h-4 w-4 text-sky-500" aria-label="Terbaca" /></p>
+                </div>
+              </div>
+            </div>
+            <p class="type-fine mt-3 text-center text-muted">
+              Contoh ilustrasi. Premi dan rekanan bengkel menyesuaikan data kendaraan Anda.
+            </p>
+
+            <blockquote class="mt-8 rounded-3xl border-l-4 border-wa-deep bg-white p-6 shadow-sm">
+              <p class="type-lead font-semibold text-pretty text-ink">
+                “Pak Yosafat akhirnya memilih versi yang lengkap. Menurutnya, selisih Rp350 ribu per tahun jauh lebih
+                kecil dibanding risiko menanggung sendiri biaya perbaikan.”
+              </p>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- 5. Penutup & ajakan tanpa tekanan -->
+        <section class="relative isolate overflow-hidden bg-ink px-5 py-16 text-white md:py-20">
+          <div aria-hidden="true" class="rain pointer-events-none -z-10 opacity-45"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl"></div>
+          <div class="mx-auto max-w-[42rem] text-center">
+            <img src="/avatar-aditya.jpg" alt="Potret Aditya, mitra pemasar asuransi di Serpong" width="72" height="72" loading="lazy" class="mx-auto mb-5 h-[72px] w-[72px] rounded-full object-cover object-[50%_20%] ring-4 ring-wa/60" />
+            <p class="type-eyebrow text-sky-300/90">Sudah pegang penawaran perpanjangan tahun ini?</p>
+            <h2 class="type-section mx-auto mt-3 max-w-[24ch] text-balance">Cek kelengkapannya sebelum Anda transfer</h2>
+            <div class="type-card-body mx-auto mt-5 max-w-[46ch] space-y-3 text-pretty text-white/75">
+              <p>
+                Anda tidak perlu mengisi formulir panjang dan tidak perlu mengirim KTP atau STNK di awal. Cukup kirim
+                foto rincian penawaran yang Anda terima (atau sebutkan merek, tipe, dan tahun mobil Anda) lewat WhatsApp.
+              </p>
+              <p>
+                Saya bantu bacakan kelengkapan klausulnya dan buatkan perbandingan premi resmi dari perusahaan asuransi
+                secara gratis sebelum Anda memutuskan membayar. Jika penawaran yang Anda pegang memang sudah lengkap dan
+                bagus, saya akan katakan apa adanya.
+              </p>
+            </div>
+            <WaButton message={waMessage} class="shimmer mt-8 min-h-[52px] w-full md:w-auto md:px-10">
+              Cek &amp; Bandingkan Polis Mobil Saya via WA →
+            </WaButton>
+            <ul class="type-body-sm mx-auto mt-6 flex max-w-md flex-col items-center justify-center gap-2 font-semibold text-white/85 sm:flex-row sm:flex-wrap sm:gap-x-5">
+              <li class="flex items-center gap-1.5"><Check class="h-4.5 w-4.5 shrink-0 text-wa" stroke-width={3} /> Gratis &amp; Tanpa Wajib Beli</li>
+              <li class="flex items-center gap-1.5"><Check class="h-4.5 w-4.5 shrink-0 text-wa" stroke-width={3} /> Tanpa Telepon Berulang</li>
+              <li class="flex items-center gap-1.5"><Check class="h-4.5 w-4.5 shrink-0 text-wa" stroke-width={3} /> Dibalas Langsung oleh Aditya</li>
+            </ul>
+            <p class="type-fine mx-auto mt-5 flex max-w-md items-start justify-center gap-1.5 text-white/55">
+              <BadgeCheck class="mt-0.5 h-4 w-4 shrink-0" />
+              <span>Jam layanan: Senin–Jumat 08.00–18.00 WIB · Sabtu 08.00–14.00 WIB (pesan di luar jam kerja tetap bisa dikirim kapan saja dan dibalas pada pagi hari kerja berikutnya)</span>
+            </p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <!-- Footer legal khusus LP (tanpa menu navigasi) -->
+    <footer class="border-t border-white/10 bg-[#07121d] px-5 pt-8 pb-8 text-white/70">
+      <div class="mx-auto max-w-3xl">
+        <p class="type-fine text-center leading-relaxed text-white/65" data-nosnippet>
+          <span class="block">Jam layanan: Senin–Jumat 08.00–18.00 WIB · Sabtu 08.00–14.00 WIB (pesan di luar jam kerja tetap bisa dikirim kapan saja dan dibalas pada pagi hari kerja berikutnya)</span>
+          <span class="mt-3 block">Legal &amp; kepatuhan: AsuransiSerpong.com adalah website pribadi milik Aditya selaku Mitra Pemasar PT Mitra Jasa Pratama (Qoala) yang berizin dan diawasi oleh OJK (Nomor Izin: KEP-7767/MD/1986). Website ini bukan website resmi Qoala, PT Mitra Jasa Pratama, maupun perusahaan asuransi mana pun. Persetujuan pertanggungan, premi final, dan keputusan klaim sepenuhnya mengacu pada polis resmi perusahaan asuransi. © 2026</span>
+        </p>
+      </div>
+    </footer>
+
+    <StickyBar message={waMessage} />
+    <WaModal />
+    <style>
+      @media (max-width: 767.98px) {
+        #site-topbar.topbar-hidden {
+          transform: translateY(-110%);
+        }
+      }
+    </style>
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById("site-topbar");
+        if (!bar) return;
+        var lastY = window.scrollY;
+        var ticking = false;
+        var MOBILE_BP = 768;
+        function isMobile() {
+          return window.innerWidth < MOBILE_BP;
+        }
+        function update() {
+          ticking = false;
+          var y = window.scrollY;
+          if (!isMobile()) {
+            bar.classList.remove("topbar-hidden");
+            lastY = y;
+            return;
+          }
+          var dy = y - lastY;
+          if (y <= 80) {
+            bar.classList.remove("topbar-hidden");
+          } else if (dy > 6 && y > 160) {
+            bar.classList.add("topbar-hidden");
+          } else if (dy < -4) {
+            bar.classList.remove("topbar-hidden");
+          }
+          lastY = y;
+        }
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () {
+          bar.classList.remove("topbar-hidden");
+          lastY = window.scrollY;
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
