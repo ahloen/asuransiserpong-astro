@@ -3,6 +3,24 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { BLOG_CATEGORIES } from './data/blog';
 
+const pageSeoSchema = z.object({
+  metaTitle: z.string().optional(),
+  metaDescription: z.string().optional(),
+  ogTitle: z.string().optional(),
+  ogDescription: z.string().optional(),
+  ogImage: z.string().optional(),
+  canonicalUrl: z.string().optional(),
+  noindex: z.boolean().optional().default(false),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/pages' }),
+  schema: z.object({
+    pageTitle: z.string(),
+    seo: pageSeoSchema.optional().default({ noindex: false }),
+  }),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -11,6 +29,11 @@ const blog = defineCollection({
     tldr: z.string(),
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
+    ogTitle: z.string().optional(),
+    ogDescription: z.string().optional(),
+    ogImage: z.string().optional(),
+    canonicalUrl: z.string().optional(),
+    noindex: z.boolean().optional().default(false),
     category: z.enum(BLOG_CATEGORIES),
     topic: z.string().optional(),
     date: z.string(),
@@ -26,4 +49,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+export const collections = { blog, pages };

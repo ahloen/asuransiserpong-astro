@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPageSeo } from "../data/seo";
 import BlogTeaser from "../components/BlogTeaser.astro";
 import About from "../components/About.astro";
 import FinalCta from "../components/FinalCta.astro";
@@ -56,11 +57,22 @@ const perluasan = [
 ];
 const totalDasar =
   premiDasar + tambahanTetap.reduce((sum, item) => sum + item.amount, 0) + biayaLainnya.amount;
+
+const pageSeo = await getPageSeo("asuransi-properti", {
+  title: "Asuransi Rumah & Ruko BSD, Gading Serpong, Alam Sutera | Aditya",
+  description:
+    "Asuransi rumah dan ruko dihitung dari biaya bangun, bukan harga tanah. Cek FLEXAS, PAR, dan jaminan banjir bersama Aditya. BSD, Gading Serpong, Alam Sutera.",
+});
 ---
 
 <BaseLayout
-      title="Asuransi Rumah & Ruko BSD, Gading Serpong, Alam Sutera | Aditya"
-      description="Asuransi rumah dan ruko dihitung dari biaya bangun, bukan harga tanah. Cek FLEXAS, PAR, dan jaminan banjir bersama Aditya. BSD, Gading Serpong, Alam Sutera."
+  title={pageSeo.title}
+  description={pageSeo.description}
+  ogTitle={pageSeo.ogTitle}
+  ogDescription={pageSeo.ogDescription}
+  ogImage={pageSeo.ogImage}
+  canonicalUrl={pageSeo.canonicalUrl}
+  noindex={pageSeo.noindex}
   stickyMessage={consultationMessage}
   faqs={faqs}
 >

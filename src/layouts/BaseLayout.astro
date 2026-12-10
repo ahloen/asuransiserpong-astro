@@ -29,6 +29,9 @@ interface Props {
   faqs?: readonly FAQ[];
   noindex?: boolean;
   ogImage?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  canonicalUrl?: string;
 }
 
 const {
@@ -42,8 +45,17 @@ const {
   faqs,
   noindex = false,
   ogImage = "/avatar-aditya.jpg",
+  ogTitle,
+  ogDescription,
+  canonicalUrl: canonicalOverride,
 } = Astro.props;
-const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const resolvedOgTitle = ogTitle?.trim() ? ogTitle : title;
+const resolvedOgDescription = ogDescription?.trim() ? ogDescription : description;
+const canonicalUrl = canonicalOverride?.trim()
+  ? canonicalOverride
+  : Astro.site
+    ? new URL(Astro.url.pathname, Astro.site).href
+    : undefined;
 const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 const toIsoDate = (value?: string) => {
   if (!value) return undefined;
@@ -63,10 +75,10 @@ const toIsoDate = (value?: string) => {
     <meta property="og:type" content={schemaType === "article" ? "article" : "website"} />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="AsuransiSerpong" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedOgTitle} />
+    <meta property="og:description" content={resolvedOgDescription} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={resolvedOgTitle} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     {schemaType === "article" && article && toIsoDate(article.datePublished) && (
@@ -76,8 +88,8 @@ const toIsoDate = (value?: string) => {
       <meta property="article:modified_time" content={toIsoDate(article.dateModified ?? article.datePublished)} />
     )}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={resolvedOgTitle} />
+    <meta name="twitter:description" content={resolvedOgDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     {canonicalUrl && <meta name="twitter:url" content={canonicalUrl} />}
     <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />

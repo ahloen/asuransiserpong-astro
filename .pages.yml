@@ -45,6 +45,34 @@ content:
         type: text
         required: false
         description: Kosongkan = pakai Excerpt. Ideal 150-160 karakter.
+      - name: ogTitle
+        label: OG Title (override)
+        type: string
+        required: false
+        description: Kosongkan = pakai Meta Title / Judul untuk Open Graph & Twitter.
+      - name: ogDescription
+        label: OG Description (override)
+        type: text
+        required: false
+        description: Kosongkan = pakai Meta Description / Excerpt untuk Open Graph & Twitter.
+      - name: ogImage
+        label: OG Image (override)
+        type: image
+        required: false
+        description: Kosongkan = pakai Gambar Cover. Upload di sini untuk override OG/Twitter.
+        options:
+          path: public/uploads
+          extensions: [jpg, jpeg, png, webp]
+      - name: canonicalUrl
+        label: Canonical URL (override)
+        type: string
+        required: false
+        description: Kosongkan = otomatis dari URL halaman. Isi URL penuh bila perlu custom.
+      - name: noindex
+        label: Noindex (sembunyikan dari Google)
+        type: boolean
+        required: false
+        description: Aktifkan untuk pasang noindex,nofollow + keluarkan dari sitemap.
       - name: category
         label: Kategori
         type: select
@@ -132,3 +160,64 @@ content:
         description: Tulis dengan heading, list, dan link WA seperti artikel lain.
         options:
           format: markdown
+  - name: pages
+    label: SEO Halaman (Pages)
+    type: collection
+    path: src/content/pages
+    format: json
+    extension: json
+    filename:
+      template: "{pageTitle}.json"
+      field: pageTitle
+    view:
+      fields: [pageTitle]
+      primary: pageTitle
+    fields:
+      - name: pageTitle
+        label: Halaman
+        type: string
+        required: true
+        description: "Slug halaman: home, asuransi-mobil, asuransi-properti, asuransi-travel, asuransi-bisnis, bengkel-rekanan-asuransi-mobil, blog-index. Jangan diubah."
+      - name: seo
+        label: SEO Halaman
+        type: object
+        required: false
+        fields:
+          - name: metaTitle
+            label: Meta Title
+            type: string
+            required: false
+            description: Ideal 50-60 karakter. Kosongkan = pakai bawaan kode.
+          - name: metaDescription
+            label: Meta Description
+            type: text
+            required: false
+            description: Ideal 150-160 karakter. Kosongkan = pakai bawaan kode.
+          - name: ogTitle
+            label: OG Title (override)
+            type: string
+            required: false
+            description: Kosongkan = pakai Meta Title untuk Open Graph & Twitter.
+          - name: ogDescription
+            label: OG Description (override)
+            type: text
+            required: false
+            description: Kosongkan = pakai Meta Description untuk Open Graph & Twitter.
+          - name: ogImage
+            label: OG Image
+            type: image
+            required: false
+            description: Kosongkan = pakai /avatar-aditya.jpg.
+            options:
+              path: public/uploads
+              extensions: [jpg, jpeg, png, webp]
+          - name: canonicalUrl
+            label: Canonical URL (override)
+            type: string
+            required: false
+            description: Kosongkan = otomatis dari URL halaman.
+          - name: noindex
+            label: Noindex
+            type: boolean
+            required: false
+            description: Aktifkan untuk noindex,nofollow + keluarkan dari sitemap.

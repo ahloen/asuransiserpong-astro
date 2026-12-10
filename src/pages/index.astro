@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPageSeo } from "../data/seo";
 import BlogTeaser from "../components/BlogTeaser.astro";
 import ChatSample from "../components/ChatSample.astro";
 import Faq from "../components/Faq.astro";
@@ -181,11 +182,22 @@ const faqs = [
       "Utamakan keselamatan Anda, lalu hubungi nomor darurat 24 jam perusahaan asuransi di polis. Setelah situasi aman, hubungi saya lewat WA—saya dampingi penyiapan formulir, pengajuan klaim, hingga koordinasi dengan bengkel rekanan di Serpong.",
   },
 ];
+
+const pageSeo = await getPageSeo("home", {
+  title: "Mobil Tanpa Asuransi? Cek Estimasi Premi | Aditya",
+  description:
+    "AsuransiSerpong.com — premi mobil: TLO mulai Rp800 ribuan, All Risk sesuai tipe mobil. BSD, Gading Serpong, Alam Sutera. Gratis tanpa kewajiban beli.",
+});
 ---
 
 <BaseLayout
-  title="Mobil Tanpa Asuransi? Cek Estimasi Premi | Aditya"
-  description="AsuransiSerpong.com — premi mobil: TLO mulai Rp800 ribuan, All Risk sesuai tipe mobil. BSD, Gading Serpong, Alam Sutera. Gratis tanpa kewajiban beli."
+  title={pageSeo.title}
+  description={pageSeo.description}
+  ogTitle={pageSeo.ogTitle}
+  ogDescription={pageSeo.ogDescription}
+  ogImage={pageSeo.ogImage}
+  canonicalUrl={pageSeo.canonicalUrl}
+  noindex={pageSeo.noindex}
   stickyMessage={heroMessage}
   faqs={faqs}
 >

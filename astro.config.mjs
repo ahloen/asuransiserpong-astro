@@ -53,6 +53,50 @@ function loadBlogLastmod() {
 
 const blogLastmod = loadBlogLastmod();
 
+// Kumpulkan path yang dipasang noindex via Pages CMS (blog frontmatter
+// maupun src/content/pages/*.json) agar dikeluarkan dari sitemap.
+function loadNoindexPaths() {
+  const paths = new Set();
+  try {
+    const dir = join(rootDir, 'src/content/blog');
+    for (const file of readdirSync(dir)) {
+      if (!file.endsWith('.md')) continue;
+      const text = readFileSync(join(dir, file), 'utf8');
+      const front = text.match(/^---\s*\n([\s\S]*?)\n---/);
+      if (!front) continue;
+      if (/^noindex:\s*true\s*$/m.test(front[1])) {
+        paths.add(`/blog/${file.replace(/\.md$/, '')}`);
+      }
+    }
+  } catch { /* abaikan */ }
+  const pageToPath = {
+    home: '/',
+    'asuransi-mobil': '/asuransi-mobil',
+    'asuransi-properti': '/asuransi-properti',
+    'asuransi-travel': '/asuransi-travel',
+    'asuransi-bisnis': '/asuransi-bisnis',
+    'bengkel-rekanan-asuransi-mobil': '/bengkel-rekanan-asuransi-mobil',
+    'blog-index': '/blog',
+  };
+  try {
+    const dir = join(rootDir, 'src/content/pages');
+    for (const file of readdirSync(dir)) {
+      if (!file.endsWith('.json')) continue;
+      const slug = file.replace(/\.json$/, '');
+      const target = pageToPath[slug];
+      if (!target) continue;
+      try {
+        const json = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+        if (json?.seo?.noindex === true) paths.add(target);
+      } catch { /* file rusak: jangan filter */ }
+    }
+  } catch { /* abaikan */ }
+  return paths;
+}
+
+const noindexPaths = loadNoindexPaths();
+const normPath = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
+
 export default defineConfig({
   output: 'static',
   site: 'https://asuransiserpong.com',
@@ -61,7 +105,14 @@ export default defineConfig({
     '/bengkel-rekanan-asuransi-mobil/jakarta-raya': '/bengkel-rekanan-asuransi-mobil',
   },
   integrations: [sitemap({
-    filter: (page) => !page.includes('/archive/') && !page.includes('/lp/'),
+    filter: (page) => {
+      if (page.includes('/archive/') || page.includes('/lp/')) return false;
+      try {
+        const path = normPath(new URL(page).pathname);
+        if (noindexPaths.has(path)) return false;
+      } catch { /* abaikan */ }
+      return true;
+    },
     serialize(item) {
       const path = new URL(item.url).pathname;
       const blogSlug = path.match(/^\/blog\/([^/]+)\/?$/)?.[1];

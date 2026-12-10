@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPageSeo } from "../data/seo";
 import About from "./About.astro";
 import FinalCta from "./FinalCta.astro";
 import FaqSection from "./FaqSection.astro";
@@ -163,6 +164,11 @@ const steps = [
   },
 ];
 
+const pageSeo = await getPageSeo("bengkel-rekanan-asuransi-mobil", {
+  title: `Bengkel Rekanan Asuransi Mobil ${AREA_LABEL} | Aditya`,
+  description: `Daftar ${total} bengkel rekanan asuransi mobil di ${AREA_LABEL}. Filter bengkel resmi, umum, merek, dan asuransi rekanannya.`,
+});
+
 const faqs = [
   {
     question: "Apa itu bengkel rekanan asuransi?",
@@ -202,8 +208,13 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`Bengkel Rekanan Asuransi Mobil ${AREA_LABEL} | Aditya`}
-  description={`Daftar ${total} bengkel rekanan asuransi mobil di ${AREA_LABEL}. Filter bengkel resmi, umum, merek, dan asuransi rekanannya.`}
+  title={pageSeo.title}
+  description={pageSeo.description}
+  ogTitle={pageSeo.ogTitle}
+  ogDescription={pageSeo.ogDescription}
+  ogImage={pageSeo.ogImage}
+  canonicalUrl={pageSeo.canonicalUrl}
+  noindex={pageSeo.noindex}
   stickyMessage={directoryMessage}
   faqs={faqs}
 >

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { ArrowRight, BookOpen, Building2, CarFront, ChevronRight, House, LayoutGrid, Plane, Search, ShieldCheck } from "lucide-astro";
 import { blogCategories, isPublished, sortBlogNewest, type BlogCategory } from "../data/blog";
+import { getPageSeo } from "../data/seo";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogCard from "./BlogCard.astro";
 import WaButton from "./WaButton.astro";
@@ -35,11 +36,22 @@ const title = active ? `Panduan ${active.service.label}` : "Asuransi, lebih muda
 const description = active
   ? `Temukan panduan dan tips seputar ${active.service.label.toLowerCase()} dari AsuransiSerpong.`
   : "Panduan praktis seputar asuransi mobil, travel, properti, dan bisnis untuk membantu Anda memilih perlindungan, memahami polis, dan mempersiapkan klaim.";
+const blogIndexSeo = active
+  ? undefined
+  : await getPageSeo("blog-index", {
+      title: "Artikel & Panduan Asuransi | AsuransiSerpong",
+      description,
+    });
 ---
 
 <BaseLayout
-  title={active ? `${title} | AsuransiSerpong` : "Artikel & Panduan Asuransi | AsuransiSerpong"}
-  description={description}
+  title={blogIndexSeo?.title ?? (active ? `${title} | AsuransiSerpong` : "Artikel & Panduan Asuransi | AsuransiSerpong")}
+  description={blogIndexSeo?.description ?? description}
+  ogTitle={blogIndexSeo?.ogTitle}
+  ogDescription={blogIndexSeo?.ogDescription}
+  ogImage={blogIndexSeo?.ogImage}
+  canonicalUrl={blogIndexSeo?.canonicalUrl}
+  noindex={blogIndexSeo?.noindex ?? false}
   showStickyBar={false}
 >
   <header class="relative isolate overflow-hidden border-b border-white/10 bg-ink text-white">

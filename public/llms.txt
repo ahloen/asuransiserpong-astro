@@ -5,6 +5,7 @@
 ## Topik Utama
 
 - Asuransi mobil: Comprehensive (All Risk), TLO, perluasan banjir, biaya sendiri, pilihan bengkel, dan proses klaim.
+- Biaya premi asuransi mobil: simulasi All Risk dan TLO per segmen dan per model (Avanza, Innova, HR-V), serta hitungan kapan lecet layak diklaim atau bayar sendiri.
 - Asuransi properti: perlindungan rumah dan ruko, nilai bangunan, isi rumah, serta risiko seperti banjir dan gempa.
 - Asuransi perjalanan: manfaat perjalanan domestik dan internasional, perlindungan keluarga, dan dokumen asuransi untuk visa.
 - Asuransi bisnis: pilihan perlindungan untuk armada, properti, karyawan, pengiriman, dan proyek.
@@ -26,6 +27,9 @@
 - [Asuransi mobil dan banjir di BSD/Serpong](https://asuransiserpong.com/blog/asuransi-mobil-banjir-bsd-gading-serpong/): Cara memeriksa jaminan banjir dan ketentuan polis.
 - [Mengurus asuransi mobil setelah kredit lunas](https://asuransiserpong.com/blog/kredit-mobil-lunas-asuransi-mobil-mandiri/): Langkah memeriksa polis lama dan membandingkan perlindungan.
 - [Membandingkan penawaran asuransi mobil](https://asuransiserpong.com/blog/perbandingan-asuransi-mobil-terbaik-serpong/): Rincian manfaat, limit, biaya sendiri, dan bengkel yang perlu dibandingkan.
+- [Biaya asuransi mobil per segmen](https://asuransiserpong.com/blog/biaya-asuransi-mobil-serpong-simulasi-premi/): Simulasi premi All Risk dan TLO per tipe mobil dan faktor penentunya.
+- [Biaya asuransi Avanza, Innova, HR-V](https://asuransiserpong.com/blog/biaya-asuransi-avanza-innova-hrv-bsd-serpong/): Simulasi premi per model di BSD dan Serpong.
+- [Mobil lecet: klaim atau bayar sendiri](https://asuransiserpong.com/blog/mobil-lecet-klaim-atau-bayar-sendiri/): Hitungan biaya cat ulang per panel versus biaya sendiri dan aturan klaim lecet.
 - [Asuransi rumah setelah KPR lunas](https://asuransiserpong.com/blog/panduan-asuransi-rumah-tinggal-bsd-alam-sutera/): Panduan polis rumah, nilai bangunan, dan isi rumah.
 - [Asuransi perjalanan keluarga ke luar negeri](https://asuransiserpong.com/blog/kesalahan-beli-asuransi-perjalanan-luar-negeri-keluarga/): Hal yang perlu diperiksa sebelum membeli polis perjalanan keluarga.
 - [Nomor darurat ACA](https://asuransiserpong.com/nomor-darurat-aca/): Hotline dan panduan bantuan darurat ACA Otomate.

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPageSeo } from "../data/seo";
 import BlogTeaser from "../components/BlogTeaser.astro";
 import About from "../components/About.astro";
 import FinalCta from "../components/FinalCta.astro";
@@ -49,11 +50,22 @@ const faqs: { question: string; answer: string; link?: { href: string; label: st
   { question: "Bagaimana cara klaim saat berada di luar negeri?", answer: "Untuk rawat inap darurat, hubungi layanan bantuan medis yang tercantum di sertifikat polis untuk meminta arahan dan fasilitas cashless jika tersedia. Untuk klaim lain, simpan bukti pembayaran dan dokumen pendukung dari maskapai atau penyedia layanan. Laporkan sesegera mungkin dalam tenggat yang ditentukan produk. Saya bantu menjelaskan prosesnya." },
   { question: "Saya punya kondisi kesehatan yang sudah ada. Bagaimana?", answer: "Biasanya dikecualikan atau dibatasi. Beri tahu saya sebelum beli, saya cek pengecualiannya di paket yang Anda pilih." },
 ];
+
+const pageSeo = await getPageSeo("asuransi-travel", {
+  title: "Asuransi Perjalanan & Visa Schengen: Cek Premi | Aditya Serpong",
+  description:
+    "Bandingkan manfaat dan estimasi premi asuransi perjalanan domestik maupun internasional. Cek medis darurat, bagasi, dan dokumen visa bersama Aditya.",
+});
 ---
 
 <BaseLayout
-      title="Asuransi Perjalanan & Visa Schengen: Cek Premi | Aditya Serpong"
-      description="Bandingkan manfaat dan estimasi premi asuransi perjalanan domestik maupun internasional. Cek medis darurat, bagasi, dan dokumen visa bersama Aditya."
+  title={pageSeo.title}
+  description={pageSeo.description}
+  ogTitle={pageSeo.ogTitle}
+  ogDescription={pageSeo.ogDescription}
+  ogImage={pageSeo.ogImage}
+  canonicalUrl={pageSeo.canonicalUrl}
+  noindex={pageSeo.noindex}
   stickyMessage={message}
   faqs={faqs}
 >

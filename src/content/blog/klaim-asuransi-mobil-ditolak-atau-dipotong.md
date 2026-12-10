@@ -9,9 +9,9 @@ tldr: Klaim asuransi mobil bisa ditolak karena polis tidak aktif, risiko tidak
   rendah, dan komponen di luar jaminan. Cek ikhtisar polis sekarang, bukan
   setelah kejadian.
 metaTitle: Klaim Asuransi Mobil Ditolak atau Dipotong? 6 Penyebabnya
-metaDescription: Klaim ditolak dan klaim dipotong itu dua hal berbeda. Ini
-  penyebab yang paling sering muncul dan apa yang bisa Anda cek sebelum ada
-  kejadian.
+metaDescription: Klaim ditolak = tidak dibayar sama sekali; dipotong = dibayar
+  sebagian. Cek 6 penyebab + cara cek polis mobil sebelum kejadian. Panduan
+  Serpong.
 category: mobil
 topic: Klaim
 date: 27 Nov 2026
