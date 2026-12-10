@@ -61,7 +61,6 @@ content:
         required: false
         description: Kosongkan = pakai Gambar Cover. Upload di sini untuk override OG/Twitter.
         options:
-          path: public/uploads
           extensions: [jpg, jpeg, png, webp]
       - name: canonicalUrl
         label: Canonical URL (override)
@@ -79,13 +78,13 @@ content:
         required: true
         options:
           values:
-            - name: mobil
+            - value: mobil
               label: Mobil
-            - name: travel
+            - value: travel
               label: Travel
-            - name: properti
+            - value: properti
               label: Properti
-            - name: bisnis
+            - value: bisnis
               label: Bisnis
       - name: topic
         label: Topik
@@ -133,7 +132,6 @@ content:
         required: false
         description: "Upload atau pilih gambar cover di sini (tersimpan di /uploads). Kalau dikosongkan, dipakai ilustrasi bawaan sesuai kategori."
         options:
-          path: public/uploads
           extensions: [jpg, jpeg, png, webp]
       - name: coverAlt
         label: Alt Text Cover (SEO)
@@ -147,11 +145,11 @@ content:
         description: "Posisi crop cover: tengah (default), atas, atau bawah."
         options:
           values:
-            - name: center
+            - value: center
               label: Tengah (default)
-            - name: top
+            - value: top
               label: Atas
-            - name: bottom
+            - value: bottom
               label: Bawah
       - name: body
         label: Isi Artikel
@@ -165,10 +163,9 @@ content:
     type: collection
     path: src/content/pages
     format: json
-    extension: json
     filename:
       template: "{pageTitle}.json"
-      field: pageTitle
+      field: create
     view:
       fields: [pageTitle]
       primary: pageTitle
@@ -209,7 +206,6 @@ content:
             required: false
             description: Kosongkan = pakai /avatar-aditya.jpg.
             options:
-              path: public/uploads
               extensions: [jpg, jpeg, png, webp]
           - name: canonicalUrl
             label: Canonical URL (override)
